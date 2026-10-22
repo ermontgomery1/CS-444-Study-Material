@@ -154,6 +154,17 @@ Supply-chain attacks can target every stage of the SDLC/DevOps pipeline:
 
 - **S2C2F (Secure Supply Chain Consumption Framework):** A framework created by Microsoft and now under OpenSSF for safely consuming open-source dependencies. Its practices are **ingest, inventory, update, enforce, audit, scan, rebuild, fix, and upstream**, organized into maturity levels 1-4.
 
+### NIST Secure Software Development Framework
+
+The **NIST Secure Software Development Framework (SSDF)** groups secure-development practices into four areas:
+
+| Practice group | Focus |
+|---|---|
+| **Prepare the Organization (PO)** | Prepare the organization's people, processes, and technology for secure development. |
+| **Protect the Software (PS)** | Protect software components from tampering and unauthorized access. |
+| **Produce Well-Secured Software (PW)** | Produce releases with as few security vulnerabilities as possible. |
+| **Respond to Vulnerabilities (RV)** | Find and fix vulnerabilities in releases and prevent similar issues from recurring. |
+
 ### OpenSSF: exam focus
 
 **OpenSSF (Open Source Security Foundation)** coordinates projects and practices that improve the security of open-source software and its supply chain. Know how these items differ:
@@ -184,6 +195,8 @@ Scorecard is a set of project health/security checks, not a guarantee that a pro
 | 10 | **CWE-434** | Unrestricted Upload of File with Dangerous Type | An application accepts dangerous files without adequate checks, potentially allowing execution or other harm. Restrict allowed types and sizes, validate content, and store uploads safely. |
 
 **Recognition cues:** Untrusted text rendered into a page suggests CWE-79; input used to assemble a query suggests CWE-89; input used to form a command suggests CWE-78; a user-controlled filename suggests CWE-22; and a logged-in user accessing another user's data without a permission check suggests CWE-862.
+
+**Related lecture terms:** **Exploit Database (Exploit-DB)** is a public archive of exploit examples and proof-of-concept code associated with known weaknesses. A **dangling pointer** still refers to memory that has been freed; using it can cause a CWE-416 use-after-free. A **web shell** is a malicious server-side script that can expose command execution through web requests, which is one reason dangerous uploads must be rejected and stored safely.
 
 ## 3. Security Testing
 
@@ -216,6 +229,8 @@ Include both **functional security tests** (do security mechanisms work as speci
 | **Systematic penetration testing** | Follows a framework or guideline and uses planned test cases, making the process repeatable and verifiable. Examples include OWASP ASVS and the OWASP Web Security Testing Guide. |
 
 **OWASP ASVS (Application Security Verification Standard)** is a catalog of web-application security requirements, organized into chapters (for example, V5: Validation, Sanitization and Encoding) and three levels: **L1** minimum, **L2** standard, and **L3** critical applications. It can be used to plan security test cases.
+
+For the lecture's approximate breakdown, **L1** covers basic, minimal requirements (about 20%); **L2** adds protection against less common attacks (about 50%); and **L3** is the highest level for critical applications, emphasizing stronger or redundant defenses (about 30%). Treat the percentages as the course flashcard's approximate figures.
 
 **OWASP Web Security Testing Guide (WSTG)** is a detailed guide to testing web application security. Its scenarios cover areas such as information gathering, configuration, authentication, authorization, session management, input validation, error handling, cryptography, business logic, and client-side testing. Scenario IDs include examples such as `WSTG-INPV-05`.
 
@@ -306,7 +321,7 @@ Secure design aims to prevent weaknesses by making security part of the architec
 | **Fail-safe defaults** | Deny access when a security check fails or cannot be completed. On failure, restore a secure state and undo incomplete changes; do not expose stack traces or sensitive details. |
 | **Complete mediation** | Check authorization for every access to a protected resource instead of relying on a previous decision that may be stale. |
 | **Separation of duties** | Do not let one condition or individual alone authorize a sensitive action; require independent checks or approvals where appropriate. |
-| **Minimize trust** | Validate inputs and security-relevant results, especially across trust boundaries. Treat external files, queries, commands, authentication, and authorization data carefully. |
+| **Minimize trust** | Validate inputs and security-relevant results, especially across trust boundaries—the points where data or control crosses between parts of a system with different trust levels, such as a browser-to-server request. |
 | **Account for external components** | Integrated software brings its own weaknesses, limitations, maintenance needs, and threat model; assess dependencies rather than assuming they are safe. |
 | **Least common mechanism** | Avoid sharing mechanisms or state between users when separation is possible; shared mechanisms can become paths for cross-user compromise. |
 | **Economy of mechanism** | Keep security controls simple and small enough to understand, verify, and maintain. |
@@ -327,10 +342,15 @@ Lecture 11 emphasizes a few recurring philosophies: **treat input as untrusted, 
 | **Encode output for its context** | Neutralize data when rendering it into a page to prevent XSS. Use a suitable encoding library rather than trying to remove a few suspicious strings. |
 | **Parameterize SQL and commands** | Keep code separate from data. Use parameterized queries/prepared statements for SQL and safe process APIs for OS commands; do not concatenate untrusted input into executable strings. |
 | **Use strong, maintained cryptography** | Use vetted libraries and appropriate modern algorithms/modes. Passwords should be stored with a dedicated password-hashing function and unique salts, not reversible encryption or a fast general-purpose hash alone. Use authenticated encryption for data that must be decrypted. |
-| **Avoid direct object references** | Do not trust a client-supplied file path or object identifier as proof of access. Resolve an opaque/indirect reference on the server and still check that the current user is authorized for the object. |
+| **Avoid untrusted redirects** | Do not redirect to a URL supplied by a user unless it matches an explicit allowlist; otherwise an open redirect can send users to an attacker-controlled site. |
+| **Avoid direct object references** | Do not trust a client-supplied file path or object identifier as proof of access. An opaque, indirect reference can hide the real identifier, but the server must still check authorization for the requested object. Exposing an identifier without that check can cause an insecure direct object reference (IDOR). |
 | **Authenticate by default** | Protect routes, data, and services by default; explicitly mark only intended resources as public. This is safer than leaving everything open unless developers remember to add protection. |
 | **Use anti-CSRF protections** | Bind an unpredictable token to the user's session and require it for state-changing requests; reject missing or invalid tokens. |
-| **Manage memory safely** | Check buffer sizes and array bounds, avoid unsafe format-string use, release memory safely, and never use memory after it is freed. Prefer safe language features and compiler protections where available. |
+| **Manage memory safely** | Check buffer sizes and array bounds, pass constant format strings rather than user-controlled format strings, release memory safely, and never use memory after it is freed. Memory protections such as Address Space Layout Randomization (ASLR) and stack canaries/Stack Smashing Protection (SSP) add defense in depth; they do not replace safe code. |
 | **Use client and server validation** | Client-side validation improves usability, but can be bypassed. Repeat validation on the server before processing or storing input. |
+
+**Lecture 11 crypto recall:** The flashcard gives “SHA-256 or stronger with a salt” for password storage, and lists AES-256-CBC with a dynamic key/IV (key kept in a Hardware Security Module, or **HSM**) and RSA-2048 for data that must be decrypted later. For real password storage, do not use plain SHA-256 even with a salt; use a dedicated, deliberately slow password-hashing function. For encryption, use vetted modern constructions and follow current guidance; CBC also needs integrity protection.
+
+An **ORM** and strict input validation can complement parameterized SQL, but they are not substitutes for safe query construction. A **salt** is unique random data added before password hashing so identical passwords do not produce identical hashes.
 
 These practices reinforce the design principles above: server-side validation supports complete mediation and minimizing trust; parameterized queries and output encoding reduce injection risk; and default authentication plus per-object authorization supports fail-safe defaults and least privilege.
