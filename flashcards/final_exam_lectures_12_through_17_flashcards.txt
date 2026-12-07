@@ -202,3 +202,74 @@ CTI vs. threat hunting	CTI gathers contextual defensive intelligence; threat hun
 Measure vs. metric	A measure is direct and objective; a metric combines or interprets measures with a security and organizational context.
 Metric vs. compliance	Compliance reports whether specified requirements are met; a broader security metric estimates or supports understanding of posture or progress.
 Human factors vs. individual blame	Human factors explain behavior through usability, cognition, process, incentives, collaboration, and environment rather than individual carelessness alone.
+# Lecture 12 additional secure-coding topics
+Technical debt in secure coding	Deferred risky implementation or design choices that accumulate maintenance and security cost over time.
+Structural complexity	Complexity from the number and arrangement of components, control-flow branches, or dependencies in code.
+Cognitive complexity	Complexity arising from how difficult code is to read, understand, reason about, or safely change.
+File trust from headers or extensions	Do not trust a file solely from its header or extension; content may be compressed or contain steganography or malware.
+Malicious subclass and finalization risk	An untrusted subclass may override lifecycle behavior or finalize logic; mark security-sensitive behavior final or otherwise prevent unsafe override.
+Dangers of copying code from the internet	Copied code may contain vulnerabilities, incompatible assumptions, licensing issues, or context-specific defects.
+Compiler security settings	Use the highest appropriate security configuration and do not silently ignore compiler warnings.
+Secure maintenance principle	Keep code understandable, control complexity, manage technical debt, and review third-party and copied code before use.
+
+# Lecture 13 additional SecDevOps topics
+SecDevOps top quality: repeat	Repeat security processes consistently so the organization can obtain comparable and reliable results.
+SecDevOps top quality: automate	Automate repeatable build, test, deployment, monitoring, and compliance work to reduce human error and scarcity of labor.
+SecDevOps top quality: test	Test security continuously across coding, integration, acceptance, deployment, and operation stages.
+SecDevOps top quality: trusted components	Use verified, maintained, and known components while tracking supply-chain and dependency risk.
+SecDevOps top quality: metrics	Use metrics to direct improvement, demonstrate progress, compare controls, and identify remaining risk.
+Network segmentation	Separating systems or trust zones reduces lateral movement and limits the impact of a compromise.
+SecDevOps developer tools	Version control, CI/CD, containers, configuration management, infrastructure as code, monitoring, feedback, inventory, issue tracking, and code-review tools support delivery and security.
+Chaos testing goal	Deliberately introduce failures to validate resilience, fault recovery, monitoring, and operational readiness.
+SecDevOps challenge: culture of resistance	Organizational resistance, silos, and treating security as separate can prevent secure DevOps adoption.
+SecDevOps challenge: skill shortage	Organizations often have many developers and too few security specialists, requiring automation, self-service, and shared responsibilities.
+SecDevOps challenge: tooling overload	Too many tools or findings create alert fatigue, conflicting priorities, and unresolved security work.
+
+# Lecture 14 additional threat-modeling methods
+DREAD	A risk-ranking method that evaluates Damage, Reproducibility, Exploitability, Affected users, and Discoverability for a threat.
+PASTA	A process for attack-simulation and threat analysis that connects business objectives, architecture, attack modes, vulnerabilities, and risk.
+TRIKE	A threat-modeling approach based on actor, asset, action, and rules, with a repeatable risk and authorization matrix.
+Personae non gratae	A threat-modeling method that models hostile personas and their goals, abilities, methods, and motivations.
+Attack-defense tree	A tree that describes attacker goals and attack steps and combines or annotates defensive countermeasures against them.
+Threat modeling re-trigger in SDLC	Reevaluate the model when architecture, dependencies, data flows, privileges, sensitive data, incidents, or assumptions change.
+Threat modeling plus testing	Threat modeling anticipates design-level harms; SAST, DAST, penetration testing, monitoring, and incident response provide complementary evidence.
+
+# Lecture 15 additional AI and CTI topics
+Threat Modeling Manifesto	A community-oriented set of values emphasizing people and collaboration, actionable outcomes, iteration, and tailoring over ritualized checklists.
+PLOT4AI threat library	PLOT4AI is a structured AI/ML threat library containing 138 threats for prompting and organizing AI threat analysis.
+AI harm taxonomy use	Classify AI harms by affected people or systems, harmful behavior, intent or context, lifecycle stage, and severity to guide impact analysis.
+MITRE ATLAS purpose	MITRE ATLAS catalogs adversary tactics and techniques specific to machine-learning systems and AI development and deployment.
+AI Incident Database purpose	A collection of documented real-world AI harms and incidents used to identify patterns, impacts, and recurring failure modes.
+AI/ML/LLM supply-chain risk	Protect training data, source and dependencies, build infrastructure, model artifacts, weights, embeddings, prompts, and deployment services from tampering or leakage.
+Pyramid of Pain purpose	Prioritize detections that impose more attacker cost: hashes and addresses are easy to replace, while tools and TTPs are harder to evade.
+Cyber Kill Chain stages	The Lockheed Martin model commonly organizes an intrusion as reconnaissance, weaponization, delivery, exploitation, installation, command and control, and actions on objectives.
+Structured versus unstructured CTI	Structured CTI is machine-readable and consistent; unstructured CTI is narrative text or community content that requires extraction and interpretation.
+Threat-hunting structure	A threat hunt can be structured, unstructured, hypothesis-driven, situational, or capture-the-flag oriented.
+D3FEND versus ATT&CK	ATT&CK describes adversary tactics and techniques; D3FEND provides a knowledge graph of defensive techniques to detect or counter them.
+
+# Lecture 16 additional metrics and SAMM topics
+Lagging security metric	An outcome or incident-based metric reported after a security event, such as breach cost or incident count.
+Process metric examples	Review coverage, remediation time, testing frequency, policy compliance, and process-completion rate.
+Network metric examples	Firewall-change volume, patch coverage, alert volume, blocked attacks, exposed services, or segmentation exceptions.
+Why security measurement is difficult	Security outcomes depend on intelligent adversaries, uncertain effort, target attractiveness, development choices, and architecture decisions.
+Management metric decision support	Metrics should help decide acceptable risk, when controls are adequate, whether spending is justified, and how posture compares across systems or organizations.
+Security-metric context	A metric should include collection method, scope, normalization, time window, comparison basis, and the decision it supports.
+OWASP SAMM business functions	OWASP SAMM organizes assurance work around Governance, Design, Implementation, Verification, and Operations.
+SAMM maturity levels	SAMM assesses practices at increasing maturity levels and uses a target profile to prioritize practical improvements.
+SAMM improvement cycle	Assess current practice, select a target maturity, identify gaps, plan improvements, implement them, and reassess.
+
+# Lecture 17 additional human-factors topics
+Code-review ease versus difficulty	Unsafe method use, simple buffer errors, and resource-release issues are easier to spot; validation, authentication, authorization, and resource-use flaws are harder.
+Code-review negative correlations	Larger files, larger directories, and a high number of prior reviews may correlate with fewer defects found.
+Code-review positive correlations	More review time and more reviews involving the author may correlate positively with defect detection.
+Useful warning	A security warning is useful when it is understandable, relevant, timely, actionable, and placed appropriately in context.
+Warning timing	Present a warning close to the relevant decision or code action so it is likely to influence behavior.
+Warning presentation	Wording, structure, organization, urgency, and placement affect whether developers understand and respond to a warning.
+Experienced-developer warning effect	Seasoned developers may overlook or underestimate familiar or poorly presented warnings.
+Developer personality factors	Confidence, openness, knowledge, experience, learning strategy, and familiarity can influence vulnerability recognition and remediation.
+Competing views of security	Organizations or team members may view security as quality, business value, compliance, technical work, liability, a feature, or a sales concern.
+Unhelpful assumption: maintaining updates	Keeping software updated is not automatically sufficient if updates break functionality, introduce regressions, or are applied without verification.
+Unhelpful assumption: default security	Secure defaults are desirable but must be verified, because a default can be inappropriate or unsafe in a particular deployment context.
+Unhelpful assumption: organizational priority	Organizations do not automatically prioritize software security; resources, incentives, governance, and leadership affect actual practice.
+Human-factors supply-chain factors	Tool usefulness, CI/CD complexity, component hierarchy and dependencies, and trust in developers or providers influence secure outcomes.
+Human-factors team responsibility	Secure software development depends on team processes, management incentives, training, usable tools, and organizational culture rather than individual carelessness alone.
