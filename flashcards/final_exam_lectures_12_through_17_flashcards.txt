@@ -1,0 +1,204 @@
+Safe memory management	C/C++ practices that limit input size, verify allocation boundaries, safely release memory, avoid use-after-free, and use mitigations such as ASLR and SSP.
+Use-after-free	A memory error where a program uses a pointer after the memory it references has been freed.
+Format-string vulnerability	Passing attacker-controlled input as a printf-style format string, enabling memory reads, writes, huge strings, or crashes.
+ASLR	Address Space Layout Randomization; randomly places memory regions so attackers cannot easily predict addresses.
+SSP	Stack Smashing Protector; a compiler feature that uses a stack canary to detect buffer overwrites before a return.
+Client-side validation	Input checks in the browser that improve usability and provide quick feedback but can be bypassed.
+Server-side validation	Input checks performed again by the server before storage or use; required as the trusted security boundary.
+Defense in depth	Using multiple independent security controls so that failure of one control does not leave the system unprotected.
+Least privilege	Giving a user or component only the permissions and time needed to perform a task.
+Role plus permission check	An access check that verifies both a user's role and the specific permission required for an action.
+Authentication	The process of determining who a user or service claims to be.
+Authorization	The process of determining whether an authenticated identity may perform an action on a specific resource.
+Complete mediation	Checking authorization for every protected access rather than trusting a previous decision.
+Secure logging	Logging useful timestamps and identifying data without secrets, and encoding untrusted content to prevent log forging.
+Log injection / log forging	Manipulating log records through untrusted input so false entries, altered structure, or misleading output is created.
+Secure exception handling	Hiding detailed error data from users, logging details securely, catching exceptions, and recovering to a safe state.
+Fail-safe defaults	On failure, denying access and returning to a known secure state rather than allowing unintended access.
+unsafe gets()	C/C++ function that reads unlimited input and can overflow a destination buffer.
+unsafe strcpy() / strcat()	C/C++ string functions that do not perform destination-bounds checking and may overflow memory.
+unsafe sprintf()	C/C++ formatting function that can overflow a destination buffer.
+unsafe system() / popen()	C/C++ process APIs that can enable OS command injection when shell commands contain unsanitized input.
+unsafe eval() / exec()	Python APIs that execute text as code and can cause arbitrary code execution with untrusted input.
+unsafe pickle / cPickle	Python deserialization mechanisms that can execute code if used on untrusted serialized data.
+Unsafe os.system() or shell=True	Python process calls that can allow shell command injection when user input is unsanitized.
+unsafe yaml.load()	PyYAML loading without SafeLoader that may construct arbitrary objects from untrusted YAML.
+unsafe JavaScript eval()	JavaScript API that executes an untrusted string as code and can enable code injection.
+Allowlisting input	Accepting only expected input values or formats and rejecting everything else.
+Denylisting input	Blocking known bad strings or characters; less reliable than allowlisting because attackers can bypass patterns.
+Hardcoded secret	A credential, key, or password embedded directly in source code instead of managed externally.
+Object cloning risk	A shallow or default clone may copy sensitive state without security checks or independent ownership.
+Native wrapper risk	A wrapper using JNI or another native bridge can expose C/C++ memory and call risks.
+Race condition	A timing-dependent flaw caused by concurrent operations changing or observing shared state in an unsafe order.
+SEI Secure Coding Standards	Carnegie Mellon language-specific secure coding rules and recommendations.
+MISRA C/C++	Coding standards emphasizing safety and reliability, especially in automotive and embedded systems.
+OWASP Secure Coding Practices	A language-agnostic checklist covering input validation, output encoding, authentication, and other controls.
+ISO/IEC 27034	An application-security framework and set of standards for application life-cycle protection.
+DevOps	A practice combining development and operations to automate and accelerate reliable software delivery.
+SecDevOps	An approach that makes security an early, continuous organizing principle across development and operations.
+DevSecOps	An approach that integrates security work during development and integration, often between development and operations teams.
+DevOpsSec	An approach that adds security primarily near integration or production stages with less continuous collaboration.
+Shift left	Moving security feedback, testing, and threat modeling earlier in design, coding, commit, and CI/CD stages.
+SecDevOps manifesto	A set of principles favoring collaboration, evidence, automation, shared intelligence, proactive monitoring, and business-driven security.
+Data over FUD	Favoring security science and evidence instead of fear, uncertainty, and doubt.
+Consumable security services	Providing security controls through usable APIs and automation instead of only mandatory paperwork.
+Top SecDevOps goals	Optimize scarce security personnel, automate repetitive work, improve consistency, track work, increase metrics, and reduce developer friction.
+SecDevOps pipeline: developer laptop	The earliest line of defense; use IDE analysis, pre-commit hooks, secret scanning, peer review, and lightweight threat modeling.
+Commit-stage security	Run fast tests, static analysis, secret scanning, dependency checks, and alerts for high-risk changes after a commit.
+CI-stage security	Dependency checking and security automation performed by the continuous-integration server and dedicated security workers.
+CD-stage security	Security checks triggered after a passing build, including provisioning known-good environments, fuzzing, DAST, static analysis, and manual testing.
+Post-acceptance security	Monitoring and runtime defense, red teaming, bug bounties, external assessments, WAFs, and vulnerability management after deployment.
+Heavyweight security in CI/CD	Run expensive tasks such as fuzzing or comprehensive analysis in parallel and out of band so they do not unnecessarily block delivery.
+OWASP Dependency-Check	A CI tool that identifies vulnerable third-party dependencies.
+IaaS security responsibility	Cloud customers remain responsible for network, data, auditing, compliance, encryption, secret storage, and configuration security.
+DotEnv	A simple local or deployment mechanism for storing environment variables, which should not replace a mature secret-management system for production secrets.
+Secret vault	A dedicated service for storing, auditing, controlling, and rotating secrets.
+Safe secret-management principles	Do not write or transmit secrets in cleartext; record access; limit operators; use granular and mutually authenticated access; manage versions.
+Immutable infrastructure	Replacing deployed components with new known-good versions instead of modifying servers in place.
+Golden image	A versioned, validated infrastructure baseline used to create immutable environments.
+Chaos testing	Deliberately inducing failures to verify resilience and recovery behavior.
+Policy as code	Encoding infrastructure or organizational policies in executable, verifiable code.
+Compliance as code	Automating compliance checks and evidence collection as part of the delivery pipeline.
+Software composition analysis	Identifying third-party components and their known vulnerabilities or license risks.
+Container scanning	Inspecting container images for vulnerable packages, secrets, misconfiguration, or malicious content.
+SecDevOps challenge: culture	Resistance to change, organizational silos, and security work being seen as separate from development can block adoption.
+SecDevOps challenge: staffing	There are usually more developers than security engineers, creating a need for automation and self-service security.
+SecDevOps challenge: tooling	Tool overload and too many findings can create alert fatigue and competing priorities.
+Threat	A potential cause of harm to an asset or security invariant.
+Threat model	A structured representation of assets, attackers, architecture, trust boundaries, threats, controls, and residual risk.
+Asset	Something worth protecting, such as grades, submissions, identity tokens, or audit logs.
+Weakness	A flaw or missing safeguard that enables a threat.
+Attack surface	The externally reachable entry points through which an attacker can interact with a system.
+Trust boundary	A crossing where identity, permissions, input provenance, or trust assumptions change.
+Control	A preventive or detective mechanism that reduces the likelihood or impact of a threat.
+Security invariant	A property that must always remain true, such as submission isolation or grade integrity.
+Threat-modeling step 1	Determine scope, assets, architecture, owners, and assumptions.
+Threat-modeling step 2	Determine attackers, trust boundaries, threat categories, and possible harms.
+Threat-modeling step 3	Define preventive, detective, and recovery controls; decide residual risk.
+Threat-modeling step 4	Measure coverage, tests, evidence, and review effectiveness; iterate on changes.
+Threat modeling re-triggers	Reassess after new integrations, privileges, sensitive data, incidents, or major architecture changes.
+Level-0 DFD	A context diagram showing the system and its external people or services at a high level.
+Level-1 DFD	A detailed diagram showing sensitive data flowing through processes, stores, queues, and external services.
+DFD trust-boundary examples	Browser-to-API, API-to-database, upload-to-object-store, queue-to-worker, and application-to-idp crossings.
+Adversary must be specified	A threat model should state the adversary's capability and foothold, not assume only an unauthenticated hacker.
+Malicious student	A valid but hostile user who tries to access another student's objects or alter unauthorized grades.
+Over-privileged insider	A legitimate user with broad credentials who may misuse more access than is necessary.
+Compromised dependency	A third-party library, identity provider, worker, or service that acts as an attacker-controlled foothold.
+STRIDE: Spoofing	Pretending to be a different user or system, such as using a stolen session.
+STRIDE: Tampering	Unauthorized modification of data or code, such as changing a grade or client-supplied role.
+STRIDE: Repudiation	Denial or lack of evidence for an action, especially when audit records are missing or protected inadequately.
+STRIDE: Information disclosure	Unauthorized access to confidential data, such as cross-user submission reads.
+STRIDE: Denial of service	Disrupting availability through resource exhaustion or hostile input.
+STRIDE: Elevation of privilege	Gaining capabilities not authorized for the identity or role, such as student=true or instructor=true fields.
+Threat statement format	A concrete statement linking an attacker, entry point or weakness, action, and violated asset or invariant.
+Weak threat statement	A vague statement such as “there may be information disclosure.”
+Strong threat statement	Example: an authenticated student changes a submission ID and reads another student's file because login is checked but ownership is not.
+Abuse case	A malicious use of a legitimate system feature that is mapped to affected flows and testable defenses.
+Misuse case	A deliberately harmful scenario used during requirement elicitation to describe how a system can be abused.
+Attack tree	A graphical decomposition of a goal into alternative or required attack steps.
+AND in an attack tree	Every child condition must occur for the branch to succeed.
+OR in an attack tree	Alternative child conditions can each lead to success.
+Broken object-level authorization	Verifying authentication but not whether the current identity may access the requested object or resource.
+Secure authorization pseudo-code	Load the requested object, then call can_read or require_resource_access with the user and object before returning it.
+Hostile upload stages	Receive, store, process, and serve; each stage needs format, size, ACL, isolation, inspection, and download controls.
+Defense in depth for uploads	Allowlist formats, constrain size and expansion, isolate storage and workers, inspect content, and gate downloads.
+Risk formula	Illustrative ordinal risk = likelihood × impact, used for ranking and not as a probability or financial loss.
+5×5 likelihood scale	Scores 1–5 for evidence-based likelihood and 1–5 for impact; define anchors before scoring.
+Risk matrix ranges	Scores 1–7 low, 8–14 medium, and 15–25 high in the lecture's illustrative scale.
+Risk register	A record containing threat ID, scenario, likelihood, impact, score, decision, owner, evidence, and review date.
+Threat catalog	A threat-to-control mapping that identifies preventive or detective controls and verification evidence.
+Executable threat verification	Negative integration tests, role-by-resource matrices, audit assertions, and configuration checks tied to threat IDs.
+Threat modeling vs. testing	Threat modeling asks what could go wrong before/during design; SAST, DAST, pen tests, and monitoring verify or observe other parts.
+Traceability across SDLC	Map the same threat IDs to requirements, code, tests, monitoring, and incident findings.
+Threat Modeling Manifesto	A set of values for improving threat modeling through collaboration and evidence rather than only checklists.
+PLOT4AI	An AI/ML threat-library project containing 138 threats.
+OWASP GenAI LLM Top Ten	OWASP's top categories of security risks for generative AI and large language models; review the example scenarios on the site.
+OWASP Machine Learning Top Ten	OWASP's security risk categories for machine-learning systems and their example scenarios.
+AI Harm Taxonomy	A framework for categorizing harmful outcomes and affected people or systems caused by AI.
+MITRE ATLAS	A knowledge base of adversary tactics and techniques for attacks against AI systems.
+AI Incident Database	A repository of recorded harms and security or safety incidents involving AI systems.
+MLSecOps / LLM SecOps / AISecOps	SecOps practices for data, models, supply chains, pipelines, deployment, runtime monitoring, and AI-specific attacks.
+AI data-poisoning question	Can attacker-controlled or low-quality training data alter model behavior or conclusions?
+AI online-store safety	Are training data, model weights, embeddings, and model artifacts protected from unauthorized change or disclosure?
+AI bias and sensitivity	Are sensitive attributes or biased data present, and could model behavior cause unfair or harmful decisions?
+AI model-data leakage	Can prompts or model output reveal training data, secrets, private data, or confidence information?
+Pyramid of Pain	A model showing how difficult it is for attackers to replace blocked indicators, ranging from hashes to tools to TTPs.
+Pyramid: hash	A narrow indicator that is relatively easy for an attacker to change or replace.
+Pyramid: IP address	A low-level infrastructure indicator that attackers can often replace.
+Pyramid: domain name	An indicator harder to replace than an IP address but still changeable through infrastructure rotation.
+Pyramid: network/host artifact	Behavioral infrastructure evidence, such as paths, protocols, or artifacts, that is harder to evade.
+Pyramid: tools	Detection of attacker tools or utilities that are more costly to replace than basic indicators.
+Pyramid: TTPs	Tactics, techniques, and procedures; the hardest behavior level for an attacker to replace and the strongest basis for proactive defense.
+Cyber Threat Intelligence (CTI)	Information relevant to defending against a cyberattack, used proactively and with context rather than as isolated alerts.
+CTI sources	Vulnerability databases, malware reports, alerts, suspicious activity, darknet sources, breach data, and technical reports.
+CTI actionability qualities	Accuracy, relevance, timeliness, ingestibility, quality, trustworthiness, context, and priority.
+Threat hunting	A red-versus-blue process that searches for attackers or suspicious behaviors not already identified by routine alerts.
+Threat-hunting types	Structured, unstructured, hypothesis-driven, situational, and capture-the-flag approaches.
+OSINT	Open-source intelligence obtained from publicly available information sources.
+Cyber Kill Chain	A Lockheed Martin model for describing stages of a cyberattack from reconnaissance to objectives.
+MITRE ATT&CK	A knowledge base organizing adversary behavior by tactics and techniques with example procedures and mitigations.
+ATT&CK tactic	A high-level adversary goal or what the adversary is trying to achieve.
+ATT&CK technique	A method used to accomplish a tactic, or how the adversary acts.
+ATT&CK 14 tactics	Reconnaissance; Resource Development; Initial Access; Execution; Persistence; Privilege Escalation; Defense Evasion; Credential Access; Discovery; Lateral Movement; Collection; Command and Control; Exfiltration; Impact.
+MITRE D3FEND	A knowledge graph of defensive techniques that counter or detect adversary behavior.
+Structured CTI	Machine-readable or community databases that provide consistent threat fields and indicators.
+Unstructured CTI	Articles, forums, social media, incident reports, and technical narratives that require extraction and analysis.
+SOC	A security operations center that monitors, detects, and responds to security events.
+SIEM	A system that collects and correlates security logs and events to support detection and investigation.
+Measure	An objective, tangible, and usually numerical observation about a system or process.
+Metric	A higher-level, contextual interpretation derived from or relating multiple measures.
+Metric formula	A metric is a function of a set of measures, for example project size as a function of source measurements.
+Security measurement purpose	To inform decisions, prioritize work, compare systems, assess readiness, and improve security over time.
+Meaningful metric	A metric that genuinely represents the intended security concept and supports a decision.
+Reproducible metric	A metric that can be collected and evaluated consistently for the same conditions.
+Objective and unbiased metric	A metric whose results are not distorted by hidden judgments or collection bias.
+Progressive metric	A metric that can show improvement or deterioration over time.
+Broadly applicable metric	A metric that can work across a broad range of organizations or contexts with adequate normalization.
+Metric dependency information	A useful metric should reveal order, dependencies, or where improvement is needed.
+Common security metrics	Malware detections, incidents, near-misses, breach cost, security resource cost, and compliance level.
+Lagging security metric	A metric based on an outcome that occurred after failure, such as incident count or breach cost.
+Management metric questions	How safe is enough, when is the organization safe, how justify cost, and how compare posture or controls.
+Why security is hard to measure	Intelligent adversaries, effort, target attractiveness, development choices, and architecture decisions create uncertainty.
+Process security metric	A measure of review coverage, remediation time, testing frequency, policy compliance, or process completion.
+Network security metric	A measure of firewall changes, patch coverage, alert volume, blocked attacks, or exposed services.
+Software security metric	A measure of vulnerability density, unresolved findings, code coverage, or dependency risk.
+People security metric	A measure of training completion, warning response, unsafe behavior, skill availability, or staffing.
+Other security metric	A measure of compliance, cost, incident impact, resource use, or organization-level assurance.
+OWASP SAMM	The OWASP Software Assurance Maturity Model for assessing and improving organization-wide secure software practices.
+SAMM structure	A maturity model organized by security business practices and repeatable improvement levels.
+SAMM use	Assess current maturity, set a target, identify gaps, prioritize improvements, and track progress over time.
+Security metric checklist	Ask whether the metric is meaningful, repeatable, unbiased, temporal, broadly applicable, context-aware, and decision-supporting.
+Human factors in supply chains	Tool usefulness, CI/CD complexity, component dependencies, hierarchy, and trust in developers affect outcomes.
+Easy code-review findings	Unsafe method use, incorrect buffer calculations, and resource-release issues are easier to spot.
+Hard code-review findings	Input validation, authentication, authorization, and resource-utilization logic can be harder to detect.
+Negative code-review correlations	Large file size, large directory size, and prior review volume may correlate negatively with defect detection.
+Positive code-review correlations	Review time and the number of reviews involving the author may correlate positively with detection.
+Security mindset of students	Awareness varies widely; some users do not see themselves as targets and may omit security from functional requirements.
+Useful API reduces security guard	Perceived usefulness or convenience can reduce a user's perceived need for a security warning or restriction.
+Trusting third-party code	Developers may assume APIs or libraries are safe or correct without independently verifying their security behavior.
+Useful security warning	A warning that is understandable, relevant, timely, actionable, and appropriate for the developer's context.
+Warning time	The warning should appear close enough to the decision or code action to be understood and acted upon.
+Security-warning presentation	Phrasing, organization, structure, context, and alert placement influence whether developers understand and respond.
+Experienced-developer warning issue	More experienced developers may be more likely to ignore or underestimate familiar or poorly presented warnings.
+Developer personality and learning	Knowledge, experience, learning strategy, confidence, and openness affect security ability and vulnerability spotting.
+Security as competing concern	Teams may view security as quality, business value, compliance, technical work, liability, a feature, or a sales concern.
+Scattered developer advice	Security guidance may be inconsistent, difficult to find, low quality, and debated across sources.
+Unhelpful assumption: obvious code	Clearly security-sensitive code will not automatically be written securely.
+Unhelpful assumption: tools guarantee use	Adding a security tool does not guarantee developers will adopt or use it.
+Unhelpful assumption: individual responsibility	Secure development is a team and organizational responsibility, not only an individual undertaking.
+Unhelpful assumption: defaults	Defaults are not always secure, and security must be verified in the implementation context.
+Unhelpful assumption: API developers	API and library developers are not necessarily security experts or consistently responsible for consumer misuse.
+Developer familiarity limitation	Developers commonly recognize familiar attacks such as XSS and SQL injection but may miss less familiar attack and defense categories.
+Code-review culture	Security review may be neglected in early phases unless security is explicitly requested or trained for.
+Third-party tool verification	A team needs verification mechanisms because third-party findings and tools are not automatically trustworthy or complete.
+Human-factors recommendation	Design usable tools, warnings, and workflows around workload, incentives, training, defaults, and team collaboration.
+Authentication vs. authorization	Authentication establishes identity; authorization establishes whether that identity may perform a specific action on a resource.
+Testable security requirement	A requirement should have clear conditions, expected denial or allowance, and repeatable evidence.
+SAST vs. DAST vs. IAST	SAST inspects code before execution; DAST attacks a running application; IAST instruments runtime code and observes tests from inside.
+Penetration testing	Human or guided attack simulation against a real or running system to find operational and configuration weaknesses.
+Immutable vs. infrastructure as code	Infrastructure as code defines infrastructure declaratively; immutable infrastructure replaces components rather than modifying them in place.
+Threat model vs. risk register	The threat model identifies the system and possible harms; the risk register prioritizes and assigns decisions to identified scenarios.
+CTI vs. threat hunting	CTI gathers contextual defensive intelligence; threat hunting actively searches for evidence of threats or attackers.
+Measure vs. metric	A measure is direct and objective; a metric combines or interprets measures with a security and organizational context.
+Metric vs. compliance	Compliance reports whether specified requirements are met; a broader security metric estimates or supports understanding of posture or progress.
+Human factors vs. individual blame	Human factors explain behavior through usability, cognition, process, incentives, collaboration, and environment rather than individual carelessness alone.
