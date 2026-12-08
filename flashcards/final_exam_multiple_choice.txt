@@ -1,0 +1,254 @@
+# CS 444 Final Exam — grouped multiple-choice deck
+# Format: term<TAB>definition<TAB>group
+ASLR	Address Space Layout Randomization; randomizes memory locations so attackers cannot exploit fixed addresses.	L12 - Memory Security
+Buffer overflow	Writing beyond allocated memory storage.	L12 - Memory Security
+Use-after-free	Continuing to use memory after the allocated memory has been released.	L12 - Memory Security
+Safe memory management	Limit input size, verify allocation boundaries, release memory safely, and never use memory after it is freed.	L12 - Memory Security
+Stack Smashing Protector	A compiler mitigation that detects overwrites of stack control data before a function returns.	L12 - Memory Security
+SSP	Stack Smashing Protector; a compiler feature that uses a stack canary to detect buffer overwrites.	L12 - Memory Security
+bounded C/C++ input	Use input functions and allocations that enforce destination size and length limits.	L12 - Memory Security
+format-string vulnerability	Attacker-controlled text is passed where printf-style format arguments are expected, enabling reads, writes, or crashes.	L12 - Memory Security
+Client-side validation	Browser-side input checks that improve usability and give immediate feedback but can be bypassed.	L12 - Validation and Access
+Server-side validation	Input rechecking on the server before storage or use; this is the mandatory security boundary.	L12 - Validation and Access
+Defense in depth	Using multiple independent safeguards so failure of one control does not leave the system unprotected.	L12 - Validation and Access
+Least privilege	Giving an identity only the permissions and duration required for its task.	L12 - Validation and Access
+Authentication	Establishing or verifying who or what an actor is.	L12 - Validation and Access
+Authorization	Deciding whether an authenticated actor may perform a specific action on a specific resource.	L12 - Validation and Access
+Complete mediation	Checking authorization every time a protected resource or action is accessed.	L12 - Validation and Access
+Role plus permission check	Verifying both the user's role and a resource-specific permission before allowing an action.	L12 - Validation and Access
+Broken object-level authorization	Authenticating a request but failing to verify whether the identity may access the requested object.	L12 - Validation and Access
+Secure logging	Recording useful actor, timestamp, target, and result data while excluding secrets and encoding untrusted content.	L12 - Logging and Exceptions
+Log injection	Embedding attacker-controlled text that adds false records or alters log structure and meaning.	L12 - Logging and Exceptions
+Log forging	Manipulating log records through untrusted input to create misleading entries or escape sequences.	L12 - Logging and Exceptions
+Secure exception handling	Hide detailed errors, log details safely, catch exceptions, and recover to a known secure state.	L12 - Logging and Exceptions
+Fail-safe defaults	When a security decision fails or an exception occurs, deny access and return to a known secure state.	L12 - Logging and Exceptions
+repudiation-risk logging	Weak or missing audit records allow an actor to deny or obscure a security-relevant action.	L12 - Logging and Exceptions
+unsafe gets()	C function that reads unlimited input and can overflow a destination buffer.	L12 - Unsafe APIs
+unsafe strcpy()/strcat()	C string functions that do not reliably enforce destination boundaries.	L12 - Unsafe APIs
+unsafe sprintf()	C formatting function that can overflow a destination buffer.	L12 - Unsafe APIs
+unsafe scanf()/sscanf() without widths	C input functions that may accept input larger than the destination buffer.	L12 - Unsafe APIs
+unsafe system()/popen()	C process APIs that can enable shell command injection when input is concatenated into commands.	L12 - Unsafe APIs
+unsafe eval()/exec()	Python APIs that execute input as code and can enable arbitrary code execution.	L12 - Unsafe APIs
+unsafe pickle/cPickle	Python deserialization APIs that can execute code when given untrusted serialized data.	L12 - Unsafe APIs
+unsafe os.system()/shell=True	Python process calls that can enable command injection if untrusted input reaches a shell.	L12 - Unsafe APIs
+unsafe yaml.load()	PyYAML loading that is unsafe unless it uses SafeLoader or an equivalent safe constructor.	L12 - Unsafe APIs
+unsafe JavaScript eval()	JavaScript that executes attacker-controlled text as code.	L12 - Unsafe APIs
+allowlisting	Accepting only explicitly expected values or formats and rejecting everything else.	L12 - Secure Coding Practices
+denylisting	Blocking known bad values or patterns; it is less reliable than allowlisting because bypasses are possible.	L12 - Secure Coding Practices
+hardcoded secret	A credential or key embedded in source code instead of managed externally.	L12 - Secure Coding Practices
+object cloning risk	A shallow copy may omit security checks or copy sensitive state instead of creating independently protected ownership.	L12 - Secure Coding Practices
+native wrapper risk	JNI or another native bridge may expose C/C++ memory errors and require validation and authorization at the boundary.	L12 - Secure Coding Practices
+race condition	Concurrent operations observe or change shared state in an unsafe order-dependent way.	L12 - Secure Coding Practices
+structural complexity	Complexity arising from the number and arrangement of components and control-flow branches.	L12 - Secure Coding Practices
+cognitive complexity	Complexity arising from how difficult code is to understand, reason about, and safely change.	L12 - Secure Coding Practices
+malicious subclass risk	An untrusted subclass may override security-sensitive lifecycle or finalization behavior.	L12 - Secure Coding Practices
+file trust from headers	A file header or extension does not prove content is safe because it can hide compressed content or malware.	L12 - Secure Coding Practices
+copied Internet code risk	Copied code may contain vulnerabilities, outdated assumptions, malicious behavior, or incompatible licenses.	L12 - Secure Coding Practices
+compiler security configuration	Use the highest practical security settings and address warnings rather than suppressing or ignoring them.	L12 - Secure Coding Practices
+SEI Secure Coding	Carnegie Mellon language-specific rules for identifying and preventing secure-coding defects.	L12 - Standards
+MISRA C/C++	A safety and reliability standard for C and C++ especially used in automotive and embedded systems.	L12 - Standards
+OWASP Secure Coding Practices	A language-agnostic checklist for validation, output encoding, authentication, and secure development.	L12 - Standards
+ISO/IEC 27034	An application-security framework for protecting applications throughout their lifecycle.	L12 - Standards
+DevOps	Development and operations practices that integrate delivery, automation, and rapid reliable deployment.	L13 - SecDevOps Terminology
+DevSecOps	Security integrated throughout development and operations, especially during integration and delivery.	L13 - SecDevOps Terminology
+SecDevOps	Security as an early, continuous organizing principle with close collaboration across development and operations.	L13 - SecDevOps Terminology
+DevOpsSec	Security added later around release or production rather than as a continuous design concern.	L13 - SecDevOps Terminology
+Shift left	Move security feedback and controls earlier into design, coding, commit, and CI/CD stages.	L13 - SecDevOps Terminology
+SecDevOps manifesto	Favor collaboration, evidence, automation, shared intelligence, proactive monitoring, and business-driven security.	L13 - SecDevOps Principles
+Data over FUD	Prefer security evidence and analysis instead of fear, uncertainty, and doubt.	L13 - SecDevOps Principles
+Consumable security services	Expose security controls through usable APIs and automation instead of paperwork-only requirements.	L13 - SecDevOps Principles
+developer laptop defense	The earliest pipeline stage: pre-commit hooks, IDE analysis, secret scanning, review, and lightweight threat modeling.	L13 - SecDevOps Pipeline
+commit-stage security	Fast tests and automated static, secret, dependency, and high-risk-change checks after a commit.	L13 - SecDevOps Pipeline
+CI-stage security	Dependency and security automation on the continuous integration server, often with dedicated security worker support.	L13 - SecDevOps Pipeline
+CD-stage security	Provision known-good environments and run fuzzing, DAST, static analysis, and manual testing after a successful build.	L13 - SecDevOps Pipeline
+post-acceptance security	Monitor deployed systems and use runtime defense, red teams, bounties, assessments, WAFs, and vulnerability management.	L13 - SecDevOps Pipeline
+heavyweight pipeline testing	Run expensive fuzzing or comprehensive analysis in parallel or out of band so it does not block normal delivery.	L13 - SecDevOps Pipeline
+OWASP Dependency-Check	A CI-oriented tool that identifies vulnerable third-party dependencies.	L13 - SecDevOps Tools
+CI/CD	Continuous integration and continuous delivery or deployment through automated build, test, and release practices.	L13 - SecDevOps Tools
+IaC	Infrastructure as code; infrastructure is declared and provisioned reproducibly through machine-readable configuration.	L13 - SecDevOps Tools
+immutable infrastructure	Replace deployed components from known-good versions instead of changing servers in place.	L13 - Secrets and Infrastructure
+golden image	A validated, versioned infrastructure baseline used to create replacement instances consistently.	L13 - Secrets and Infrastructure
+DotEnv	A local convention for environment variables that should not replace production-grade secret management or be committed with secrets.	L13 - Secrets and Infrastructure
+secret vault	A dedicated service that stores, records, rotates, and controls access to secrets.	L13 - Secrets and Infrastructure
+“InSane” secret principles	Do not transmit or store cleartext secrets, record access, limit operators, authenticate infrastructure, and control versions.	L13 - Secrets and Infrastructure
+chaos testing	Deliberately induce failures to verify resilience, monitoring, fault recovery, and operational readiness.	L13 - Additional Practices
+network segmentation	Separate systems or trust zones to limit lateral movement and reduce the impact of compromise.	L13 - Additional Practices
+policy as code	Express organizational or infrastructure policy in executable, verifiable code.	L13 - Additional Practices
+compliance as code	Automate compliance evidence and checks within delivery workflows.	L13 - Additional Practices
+software composition analysis	Identify third-party components and assess known vulnerabilities and licenses.	L13 - Additional Practices
+container scanning	Inspect images for vulnerable packages, secrets, misconfiguration, or malicious content.	L13 - Additional Practices
+SecDevOps culture challenge	Silos, resistance, and treating security as separate can prevent adoption.	L13 - Challenges
+SecDevOps staffing challenge	There are usually more developers than security engineers, requiring automation and shared responsibility.	L13 - Challenges
+SecDevOps tooling challenge	Too many tools or findings can cause alert fatigue and competing priorities.	L13 - Challenges
+SecDevOps repeat quality	Perform security processes consistently to obtain comparable, reliable evidence.	L13 - Top Qualities
+SecDevOps automate quality	Automate repeated build, test, deployment, monitoring, and compliance work.	L13 - Top Qualities
+SecDevOps test quality	Test security continuously across coding, integration, acceptance, deployment, and operation.	L13 - Top Qualities
+SecDevOps trusted-components quality	Use verified components and actively track supply-chain and dependency risk.	L13 - Top Qualities
+SecDevOps metrics quality	Use metrics to direct improvement and reveal remaining risk.	L13 - Top Qualities
+Threat	A potential cause of harm to an asset or security invariant.	L14 - Threat Modeling Vocabulary
+Threat model	A structured representation of scope, assets, actors, architecture, assumptions, threats, controls, risk, and evidence.	L14 - Threat Modeling Vocabulary
+Asset	Something worth protecting such as grades, submissions, identity tokens, or audit logs.	L14 - Threat Modeling Vocabulary
+Weakness	A defect or missing safeguard that a threat may exploit.	L14 - Threat Modeling Vocabulary
+Attack surface	Reachable entry points, interfaces, data flows, and components an attacker can access or influence.	L14 - Threat Modeling Vocabulary
+Trust boundary	A crossing where identity, privilege, input provenance, or trust assumptions change.	L14 - Threat Modeling Vocabulary
+Control	A preventive or detective mechanism that reduces the likelihood or impact of a threat.	L14 - Threat Modeling Vocabulary
+Security invariant	A property that must remain true such as submission isolation or grade integrity.	L14 - Threat Modeling Vocabulary
+Threat modeling step: what are we working on?	Define scope, assets, architecture, owners, and assumptions.	L14 - Threat Modeling Process
+Threat modeling step: what can go wrong?	Identify adversaries, trust boundaries, threat categories, entry points, and possible harms.	L14 - Threat Modeling Process
+Threat modeling step: what will we do?	Define preventive, detective, and risk decisions, plus owners and controls.	L14 - Threat Modeling Process
+Threat modeling step: did we do enough?	Measure coverage, create executable evidence, review, and iterate as conditions change.	L14 - Threat Modeling Process
+Level-0 DFD	A context diagram showing the system, external parties, and high-level sensitive flows.	L14 - DFD and Architecture
+Level-1 DFD	A detailed diagram showing processes, stores, queues, external services, and sensitive data flows.	L14 - DFD and Architecture
+browser-to-API boundary	The crossing where identity, session, and input provenance change assumptions.	L14 - DFD and Architecture
+API-to-database boundary	The crossing where service privilege and query scope become different trust assumptions.	L14 - DFD and Architecture
+queue-to-worker boundary	The crossing where message integrity and workload isolation must be enforced.	L14 - DFD and Architecture
+application-to-identity-provider boundary	The crossing where issuer, audience, token, key, and identity trust must be established.	L14 - DFD and Architecture
+Malicious student	A valid-user adversary who uses an authenticated session to access or modify unauthorized course objects.	L14 - Adversaries
+Over-privileged insider	A legitimate identity using broader authority or access than its current task requires.	L14 - Adversaries
+Compromised dependency	A library, identity provider, worker, or service acting as an attacker-controlled foothold.	L14 - Adversaries
+Anonymous attacker	An external adversary calling public routes, attacking login, or exhausting resources without a legitimate account.	L14 - Adversaries
+Spoofing	Pretending to be another user or system, for example with a stolen session.	L14 - STRIDE
+Tampering	Unauthorized modification of code or data, such as an altered grade or client-supplied role.	L14 - STRIDE
+Repudiation	Denying or obscuring an action because protected audit evidence is missing or inadequate.	L14 - STRIDE
+Information disclosure	Unauthorized access to confidential data, such as a cross-user submission read.	L14 - STRIDE
+Denial of service	Reducing or destroying availability through resource exhaustion or hostile input.	L14 - STRIDE
+Elevation of privilege	Obtaining capabilities not authorized for the identity, such as a student becoming an instructor.	L14 - STRIDE
+STRIDE	Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, and Elevation of privilege.	L14 - STRIDE
+strong threat statement	Link a specific attacker, entry point or weakness, action, and violated asset or invariant.	L14 - Threat Statements
+weak threat statement	A vague statement such as “there may be information disclosure” without attacker or action.	L14 - Threat Statements
+abuse case	A malicious use of a legitimate system feature mapped to affected flows and testable defenses.	L14 - Cases and Trees
+misuse case	A deliberately harmful scenario elicited to describe how a system can be abused.	L14 - Cases and Trees
+AND in an attack tree	Every child condition in that branch must occur for the attack branch to succeed.	L14 - Cases and Trees
+OR in an attack tree	Any alternative child branch may lead to the attack goal.	L14 - Cases and Trees
+attack-defense tree	A security goal tree that combines attacker branches with defensive countermeasures.	L14 - Cases and Trees
+secure authorization pseudo-code	Load the object, then require resource-specific access with the user and object before returning or changing it.	L14 - Authorization
+hostile upload defense	Allowlist formats, limit size and expansion, isolate storage and workers, inspect content, and gate downloads.	L14 - Uploads
+risk formula	An illustrative ordinal ranking calculated as likelihood multiplied by impact.	L14 - Risk
+likelihood in risk scoring	Evidence-based judgment about attacker access, prerequisites, exposure, and existing control strength.	L14 - Risk
+impact in risk scoring	Evidence-based judgment about confidentiality, integrity, availability, safety, and operational consequences.	L14 - Risk
+5×5 risk ranges	Use 1–7 as low, 8–14 as medium, and 15–25 as high in the course's illustrative scale.	L14 - Risk
+risk register	A record containing threat ID, scenario, likelihood, impact, score, decision, owner, evidence, and review date.	L14 - Risk
+threat catalog	A mapping from threat IDs to preventive or detective controls and executable verification evidence.	L14 - Risk and Evidence
+executable threat verification	Negative integration tests, role-by-resource matrices, audit assertions, and configuration checks tied to threat IDs.	L14 - Risk and Evidence
+threat modeling versus testing	Threat modeling anticipates design harms while SAST, DAST, pen tests, and monitoring provide complementary evidence.	L14 - Risk and Evidence
+DREAD	A legacy ordinal method using Damage, Reproducibility, Exploitability, Affected users, and Discoverability.	L14 - Threat Modeling Methods
+PASTA	A process for attack simulation and threat analysis that links business objectives, architecture, attacks, weaknesses, and risk.	L14 - Threat Modeling Methods
+Trike	A threat-modeling framework based on actors, assets, actions, permissions, and repeatable risk matrices.	L14 - Threat Modeling Methods
+Personae non gratae	A threat-modeling approach that models hostile personas, motives, abilities, methods, and goals.	L14 - Threat Modeling Methods
+Threat Modeling Manifesto	A values-based approach emphasizing people, collaboration, iteration, actionable outcomes, and tailoring over ritual checklists.	L15 - AI Threat Resources
+PLOT4AI	An AI/ML threat library containing 138 threats or questions for model, data, infrastructure, and lifecycle analysis.	L15 - AI Threat Resources
+AI Harm Taxonomy	A framework categorizing harms to people or systems by behavior, intent, lifecycle stage, scope, and severity.	L15 - AI Threat Resources
+MITRE ATLAS	A knowledge base of adversary tactics and techniques against machine-learning and AI systems.	L15 - AI Threat Resources
+AI Incident Database	A repository of documented real-world harms and incidents involving AI systems.	L15 - AI Threat Resources
+OWASP GenAI LLM Top Ten	OWASP categories for generative-AI and LLM risks such as prompt injection, leakage, poisoning, and excessive agency.	L15 - AI Threat Resources
+OWASP ML Top Ten	OWASP machine-learning risk categories including adversarial input, poisoning, extraction, inversion, and integrity failures.	L15 - AI Threat Resources
+prompt injection	Attacker text that makes an LLM disregard instructions or perform unintended actions.	L15 - AI Threat Resources
+sensitive information disclosure	An AI system reveals confidential training data, prompts, secrets, user data, or confidence information.	L15 - AI Threat Resources
+excessive agency	An AI system has too much authority or too few limits when invoking tools or taking real-world actions.	L15 - AI Threat Resources
+adversarial example	Carefully altered input that causes a machine-learning model to misclassify or misbehave.	L15 - AI Threat Resources
+model inversion	An adversary infers sensitive properties or reconstructs training data through model queries.	L15 - AI Threat Resources
+membership inference	An adversary determines whether a particular record or person was included in model training data.	L15 - AI Threat Resources
+model extraction	An adversary reconstructs or approximates a model by repeatedly observing or querying outputs.	L15 - AI Threat Resources
+model poisoning	An attacker alters training data or model updates to change learned behavior or conclusions.	L15 - AI Threat Resources
+MLSecOps	Continuous security for data, training, models, pipelines, deployment, monitoring, and updates in machine-learning systems.	L15 - AI Security
+LLM SecOps	SecOps practices tailored to prompts, system instructions, retrieval data, embeddings, tools, and generated output.	L15 - AI Security
+AISecOps	SecOps practices across the AI lifecycle, supply chain, deployment, runtime behavior, and AI-specific attacks.	L15 - AI Security
+Pyramid of Pain	A model showing that defenders impose increasing replacement cost by detecting artifacts, tools, or TTPs instead of easy indicators.	L15 - CTI and ATT&CK
+Pyramid hash indicator	A low-cost, narrow indicator that attackers can replace easily.	L15 - CTI and ATT&CK
+Pyramid IP indicator	A low-to-moderate-cost network indicator that attackers can often rotate or replace.	L15 - CTI and ATT&CK
+Pyramid domain indicator	A replaceable infrastructure indicator that is harder to change than an IP address but still manageable.	L15 - CTI and ATT&CK
+Pyramid network-host artifact	Behavioral evidence such as paths, protocols, or infrastructure artifacts that is harder to evade.	L15 - CTI and ATT&CK
+Pyramid tool indicator	Detection of an attacker utility or tool that is more costly to replace than basic indicators.	L15 - CTI and ATT&CK
+Pyramid TTP indicator	Detection of adversary tactics and behaviors that is the hardest level for an attacker to replace.	L15 - CTI and ATT&CK
+Cyber Threat Intelligence	Actionable, contextual, timely information used to improve defensive decisions rather than merely collect alerts.	L15 - CTI and ATT&CK
+CTI source examples	Vulnerability databases, malware reports, alerts, suspicious activity, darknet sources, breach data, and technical reports.	L15 - CTI and ATT&CK
+actionable CTI qualities	Accurate, relevant, timely, ingestible, trustworthy, contextual, prioritized, and of sufficient quality.	L15 - CTI and ATT&CK
+threat hunting	A red-versus-blue search for evidence that an attacker may already be present even without an existing alert.	L15 - CTI and ATT&CK
+structured threat hunt	A hunt driven by a formal framework or known pattern of adversary behavior.	L15 - CTI and ATT&CK
+unstructured threat hunt	A hunt based on exploration and hypotheses without a predefined starting pattern.	L15 - CTI and ATT&CK
+hypothesis-driven hunting	A hunt that starts by stating a suspected adversary behavior and seeking evidence to confirm or refute it.	L15 - CTI and ATT&CK
+OSINT	Open-source intelligence collected from publicly available advisories, articles, forums, breach reports, and other public sources.	L15 - CTI and ATT&CK
+Cyber Kill Chain	A Lockheed Martin intrusion model commonly covering reconnaissance through actions on objectives.	L15 - CTI and ATT&CK
+MITRE ATT&CK	A knowledge base of real-world adversary tactics and techniques observed through attack procedures.	L15 - CTI and ATT&CK
+ATT&CK tactic	The high-level adversary goal or “what” they are trying to achieve.	L15 - CTI and ATT&CK
+ATT&CK technique	A method or “how” an adversary uses to accomplish a tactic.	L15 - CTI and ATT&CK
+Reconnaissance	ATT&CK tactic for researching and gathering information needed to plan an operation.	L15 - ATT&CK Tactics
+Resource Development	ATT&CK tactic for creating or obtaining infrastructure, accounts, or capabilities for an operation.	L15 - ATT&CK Tactics
+Initial Access	ATT&CK tactic for obtaining a first foothold in a target environment.	L15 - ATT&CK Tactics
+Execution	ATT&CK tactic for running attacker-controlled code or processes.	L15 - ATT&CK Tactics
+Persistence	ATT&CK tactic for maintaining foothold after restarts or interruption.	L15 - ATT&CK Tactics
+Privilege Escalation	ATT&CK tactic for gaining higher permissions or authority.	L15 - ATT&CK Tactics
+Defense Evasion	ATT&CK tactic for avoiding detection or bypassing security controls.	L15 - ATT&CK Tactics
+Credential Access	ATT&CK tactic for stealing or otherwise obtaining authentication credentials.	L15 - ATT&CK Tactics
+Discovery	ATT&CK tactic for learning about systems, accounts, networks, and resources in the environment.	L15 - ATT&CK Tactics
+Lateral Movement	ATT&CK tactic for moving through or between systems and accounts.	L15 - ATT&CK Tactics
+Collection	ATT&CK tactic for gathering target data from local or connected sources.	L15 - ATT&CK Tactics
+Command and Control	ATT&CK tactic for communicating with compromised systems or issuing commands.	L15 - ATT&CK Tactics
+Exfiltration	ATT&CK tactic for transferring data out of the compromised environment.	L15 - ATT&CK Tactics
+Impact	ATT&CK tactic for disrupting, destroying, degrading, manipulating, or extorting a target.	L15 - ATT&CK Tactics
+MITRE D3FEND	A knowledge graph of defensive techniques that can detect or counter adversary behaviors.	L15 - CTI and ATT&CK
+structured CTI	Machine-readable or standardized threat databases with consistent fields and identifiers.	L15 - CTI and ATT&CK
+unstructured CTI	Narratives from articles, reports, forums, or social media that require extraction and analysis.	L15 - CTI and ATT&CK
+SOC	A security operations center that monitors, detects, investigates, and responds to security events.	L15 - CTI and ATT&CK
+SIEM	A system that collects and correlates security logs and events to support detection and investigation.	L15 - CTI and ATT&CK
+Measure	An objective, tangible, usually numerical observation or direct count.	L16 - Measures and Metrics
+Metric	A contextual, higher-level interpretation derived from or relating several measures.	L16 - Measures and Metrics
+Metric formula	A metric is a function of one or more underlying measures plus context and purpose.	L16 - Measures and Metrics
+meaningful metric	A metric that truly represents the security concept and supports a concrete decision.	L16 - Metric Quality
+reproducible metric	A metric that the same conditions can consistently produce and evaluate.	L16 - Metric Quality
+objective and unbiased metric	A metric not distorted by hidden judgment or biased collection practices.	L16 - Metric Quality
+progressive metric	A metric that can show genuine improvement or deterioration over time.	L16 - Metric Quality
+broadly applicable metric	A metric that can work across organizations with appropriate scope and normalization.	L16 - Metric Quality
+metric dependency information	A metric that reveals control order, relationships, or what must improve first.	L16 - Metric Quality
+lagging security metric	An outcome-based metric reported after an incident or failure, such as breach cost or incident count.	L16 - Metric Types
+process security metric	A measure of review coverage, remediation time, testing frequency, policy compliance, or process completion.	L16 - Metric Types
+network security metric	A measure of firewall changes, patch coverage, alert volume, blocked attacks, or exposed services.	L16 - Metric Types
+software security metric	A measure of vulnerability density, unresolved findings, code coverage, or dependency risk.	L16 - Metric Types
+people security metric	A measure of training completion, unsafe behavior, warning response, staffing, or skill availability.	L16 - Metric Types
+other security metric	A measure of compliance, cost, incident impact, resource use, or organization-level assurance.	L16 - Metric Types
+common industry measure	A count of malware detections, incidents, near-misses, breach cost, security cost, or compliance level.	L16 - Metric Types
+management metric question	A metric can support decisions about adequate controls, justified cost, peer posture, and remaining dependencies.	L16 - Metric Purpose
+security measurement difficulty	Intelligent adversaries, uncertain effort, target attractiveness, development choices, and architecture create uncertainty.	L16 - Metric Purpose
+metric context requirement	A trustworthy metric should state scope, method, normalization, time window, comparison basis, and decision purpose.	L16 - Metric Quality
+CSUR metric study themes	Classification, measure-versus-metric distinctions, evaluation methodology, limitations, applicability, and meaningful decisions.	L16 - Metric Quality
+OWASP SAMM	The OWASP Software Assurance Maturity Model for assessing and improving organization-wide secure software practices.	L16 - OWASP SAMM
+SAMM structure	A maturity model organized by security business functions and practices with increasing maturity levels.	L16 - OWASP SAMM
+SAMM improvement cycle	Assess current practice, set a target, identify gaps, prioritize improvements, implement them, and reassess.	L16 - OWASP SAMM
+SAMM maturity levels	Repeatable stages of organizational security practice used to identify a target profile and improve over time.	L16 - OWASP SAMM
+metric versus compliance	Compliance reports whether stated requirements are met; broader metrics interpret posture, progress, or residual risk.	L16 - Measures and Metrics
+human factors in supply chains	Tool usefulness, CI/CD complexity, component dependencies, hierarchy, and trust in developers affect secure outcomes.	L17 - Human Factors
+easy code-review defects	Unsafe method use, simple buffer-size errors, and resource-release issues are easier for reviewers to notice.	L17 - Code Review
+hard code-review defects	Input validation, authentication, authorization, and resource-utilization flaws are harder to recognize.	L17 - Code Review
+negative code-review correlations	Larger files, larger directories, and more prior reviews may correlate with fewer defects found.	L17 - Code Review
+positive code-review correlations	More review time and more reviews involving the author may correlate with better defect detection.	L17 - Code Review
+security mindset variation	Developer awareness varies; some users do not see themselves as targets and omit security from functional requirements.	L17 - Developer Behavior
+useful API reduces guardrail perception	Perceived API usefulness can reduce a user's perceived need for a security restriction or warning.	L17 - Developer Behavior
+trusting third-party code	Developers may assume supplied APIs or libraries are safe without independently verifying behavior.	L17 - Developer Behavior
+useful security warning	A warning is understandable, relevant, timely, actionable, and appropriately targeted to context.	L17 - Warnings
+warning timing	A warning should appear close enough to the relevant code or decision action to influence behavior.	L17 - Warnings
+warning presentation	Phrasing, organization, structure, urgency, and placement affect whether developers understand and respond.	L17 - Warnings
+experienced-developer warning issue	Experienced developers may overlook or underestimate familiar or poorly presented warnings.	L17 - Warnings
+developer personality factors	Confidence, openness, knowledge, experience, learning strategy, and familiarity affect vulnerability spotting.	L17 - Developer Behavior
+competing security perspectives	Teams may view security as quality, business value, compliance, technical work, liability, a feature, or a sales concern.	L17 - Developer Behavior
+scattered developer advice	Security guidance may be inconsistent, difficult to find, low quality, and debated across sources.	L17 - Developer Advice
+unhelpful assumption: obvious code	Clearly security-sensitive code does not automatically get written securely.	L17 - Unhelpful Assumptions
+unhelpful assumption: tool guarantees use	Adding a security tool does not guarantee developers understand or adopt it.	L17 - Unhelpful Assumptions
+unhelpful assumption: individual responsibility	Secure development is a team and organizational responsibility, not only an individual undertaking.	L17 - Unhelpful Assumptions
+unhelpful assumption: defaults	Defaults are not always secure in every implementation or deployment context.	L17 - Unhelpful Assumptions
+unhelpful assumption: API developer expertise	Library or API developers are not necessarily security experts or responsible for every consumer misuse.	L17 - Unhelpful Assumptions
+developer familiarity limitation	Developers recognize familiar examples such as XSS and SQL injection more readily than less familiar attack categories.	L17 - Developer Behavior
+code-review culture risk	Security review may be neglected unless security is explicitly requested or teams have training and processes.	L17 - Code Review
+third-party tool verification	Teams need mechanisms to verify external findings because tools are not automatically complete or trustworthy.	L17 - Developer Advice
+human-factors recommendation	Design usable tools, warnings, workflows, and collaboration around workload, incentives, training, defaults, and teams.	L17 - Developer Advice
+human factors versus individual blame	Human behavior is explained through usability, cognition, process, incentives, collaboration, and environment rather than carelessness alone.	L17 - Human Factors
+Threat modeling hypothetical scope	Define system boundary, data, users, third parties, owners, assumptions, and sensitivity.	L14 - Scenario Practice
+Threat modeling hypothetical assets	Identify confidentiality, integrity, availability, accountability, and institutional value.	L14 - Scenario Practice
+Threat modeling hypothetical actors	Identify anonymous users, legitimate users, privileged users, insiders, and compromised dependencies.	L14 - Scenario Practice
+Threat modeling hypothetical DFD	Draw the context or level-1 flow through browser, API, authorization, data stores, queues, and external services.	L14 - Scenario Practice
+Threat modeling hypothetical test evidence	Create negative integration tests, role-by-resource matrices, audit assertions, and configuration checks.	L14 - Scenario Practice
+Threat modeling hypothetical reassessment	Reassess after integrations, privileges, sensitive data, incidents, or architecture changes.	L14 - Scenario Practice
+secure-coding scenario format	State the specific weakness, vulnerability category, fix, and negative verification test.	L12 - Scenario Practice
+logging scenario format	Log actor, timestamp, source, target, and result; exclude secrets and alert on suspicious patterns.	L12 - Scenario Practice
+metric scenario format	Classify measure or metric, name underlying measures, add context and target, and assess quality limitations.	L16 - Scenario Practice
+four-part short-answer method	Give the precise term, explain the mechanism, add a concrete example or connection, and use a required format.	Exam - Answer Strategy
+# End of study-guide deck

@@ -13,6 +13,62 @@
 
 ---
 
+## Key Terms Glossary
+
+| Term | Definition |
+|---|---|
+| **ASLR** | Address Space Layout Randomization: randomizes memory locations to make exploiting fixed addresses harder. |
+| **Abuse case** | A malicious use of a legitimate feature or requirement that shows how an attacker could misuse the system. |
+| **Attack surface** | The set of accessible entry points, interfaces, data flows, and components that an attacker could reach or influence. |
+| **Attack tree** | A diagram of paths to a security goal; **AND** means every child condition is needed, while **OR** means alternative paths can achieve the goal. |
+| **Asset** | Something with confidentiality, integrity, availability, accountability, or other value that must be protected. |
+| **Authorization** | The decision about whether an authenticated actor may perform a specific action on a specific resource. |
+| **Authentication** | The process of establishing or verifying who or what an actor is. |
+| **CI/CD** | Continuous integration/continuous delivery or deployment: automated build, test, and release practices that move software to environments rapidly. |
+| **Control** | A safeguard that prevents, detects, limits, or responds to a threat. Controls may be preventive or detective. |
+| **CTI** | Cyber Threat Intelligence: contextual, timely, and actionable information used to make defensive decisions. |
+| **DAST** | Dynamic Application Security Testing: testing a running application by sending requests or attack patterns to it. |
+| **DFD** | Data Flow Diagram: a visual model of processes, external entities, data stores, and data flows in a system. |
+| **DevOps** | A culture and set of practices that integrates development and operations to deliver software quickly and reliably. |
+| **DevOpsSec** | A model in which security is added later, often around release and production feedback. |
+| **DevSecOps** | A model that integrates security with development and operations throughout integration and delivery. |
+| **DotEnv** | A convention/tool for storing environment variables, often using a local `.env` file; secrets stored this way should still be protected and should not be committed. |
+| **DREAD** | An older risk-prioritization mnemonic for **Damage potential, Reproducibility, Exploitability, Affected users, and Discoverability**. It produces ordinal scores, not probabilities. |
+| **Fuzzing** | Supplying malformed or unexpected inputs to an application or parser to find crashes and vulnerabilities. |
+| **Golden image** | A validated, versioned infrastructure or machine-image baseline used to build replacement instances consistently. |
+| **IaaS** | Infrastructure as a Service: cloud resources such as virtual machines, storage, and networks that the customer still must configure and secure. |
+| **Immutable infrastructure** | An infrastructure pattern in which deployed components are replaced from known-good images rather than modified in place. |
+| **Log forging / log injection** | Altering log contents through attacker-controlled text, such as inserting fake records or escape sequences. |
+| **MITRE** | A U.S. not-for-profit research organization that maintains cybersecurity knowledge frameworks, including ATT&CK and D3FEND. |
+| **MITRE ATT&CK** | Adversary Tactics, Techniques, and Common Knowledge: a knowledge base describing adversary goals (**tactics**) and ways to achieve them (**techniques**). |
+| **MITRE ATLAS** | Adversarial Threat Landscape for Artificial-Intelligence Systems: a knowledge base of adversary techniques against AI/ML systems. |
+| **MITRE D3FEND** | A knowledge graph of defensive techniques that can counter or detect specific ATT&CK behaviors. |
+| **Misuse case** | A deliberately harmful behavior used during requirements elicitation to describe how a system should prevent or handle abuse. |
+| **MLSecOps** | Continuous security of the ML lifecycle, including data, training, models, pipelines, deployment, monitoring, and updates. |
+| **OSINT** | Open-Source Intelligence: intelligence collected from publicly available sources such as advisories, articles, forums, and breach reports. |
+| **PASTA** | Process for Attack Simulation and Threat Analysis: a risk-centric threat-modeling methodology that connects business objectives, architecture, attacks, weaknesses, and risk. |
+| **PLOT4AI** | A practical threat library containing 138 questions/threat scenarios for identifying risks in AI/ML projects. |
+| **Pyramid of Pain** | A model showing that indicators from hashes and IP addresses are easier for attackers to replace than tools and behaviors/TTPs. |
+| **RASP** | Runtime Application Self-Protection: security controls embedded in or attached to a running application that observe behavior and can block attacks. |
+| **Risk** | In this course, an ordinal triage concept commonly expressed as likelihood multiplied by impact; it should be based on evidence and is not a probability or guaranteed loss. |
+| **SAST** | Static Application Security Testing: analyzing source code or binaries without executing the application. |
+| **SCA** | Software Composition Analysis: identifying and assessing third-party and open-source dependencies for risk. |
+| **SAMM** | OWASP Software Assurance Maturity Model: an organization-level framework for measuring and improving software-security practices. |
+| **SecDevOps** | Security-led DevOps in which security is the organizing principle and is integrated early and continuously. |
+| **Shift left** | Moving security checks, design decisions, and feedback earlier into development and CI/CD. |
+| **SIEM** | Security Information and Event Management: collects, correlates, and analyzes security events and logs. |
+| **SOC** | Security Operations Center: people and processes responsible for monitoring, detecting, investigating, and responding to security events. |
+| **STRIDE** | A threat taxonomy: **Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege**. |
+| **Threat** | A potential cause of harm or the possibility of an unwanted action exploiting a weakness. |
+| **Threat statement** | A concrete statement linking attacker, entry point or weakness, action, and violated asset or security invariant. |
+| **Threat hunting** | A proactive red-versus-blue search for evidence that an attacker may already be present. |
+| **Threat model** | A structured representation of scope, assets, actors, architecture, assumptions, threats, controls, risk, and verification. |
+| **TTP** | Tactics, Techniques, and Procedures: attacker goals, methods, and repeated operational behavior. |
+| **Trust boundary** | A boundary across which identities, privileges, data assumptions, or protection mechanisms change. |
+| **Weakness** | A defect or missing safeguard that a threat might exploit. |
+
+---
+
 # Lecture 12: Secure Coding, Part 3
 
 ## 1. Safe Memory Management
@@ -423,11 +479,11 @@ Threat-model examples for a GitHub repository could include:
 
 Lecture models mentioned include:
 
-- DREAD
-- PASTA
-- Trike
-- Personae Non Gratae
-- Attack-defense trees
+- **DREAD:** A legacy ordinal risk-scoring mnemonic: **Damage potential, Reproducibility, Exploitability, Affected users, and Discoverability**.
+- **PASTA:** **Process for Attack Simulation and Threat Analysis**, a seven-stage, risk-centric methodology that links business objectives to technical threats and attack simulation.
+- **Trike:** A threat-modeling framework that focuses on system activities, actor permissions, intended behavior, and risk; it emphasizes authorization and a risk-based view of threats.
+- **Personae Non Gratae (PNG):** A threat-modeling approach that begins with personas that represent undesirable or hostile users and asks how their motives and capabilities could violate system goals.
+- **Attack-defense trees:** Security goal trees that combine offensive attack branches with defensive countermeasure branches. **AND** means multiple conditions are all required; **OR** means alternatives can achieve the goal.
 - Abuse cases and misuse cases
 - STRIDE
 - DFD and trust-boundary analysis
@@ -742,13 +798,24 @@ Reassess after:
 
 ## 1. AI/ML/LLM Threat-Modeling Resources
 
-- Threat Modeling Process
-- OWASP Threat Dragon
+- **Threat Modeling Process:** OWASP guidance for identifying scope, risks, mitigations, and validation activities.
+- **OWASP Threat Dragon:** An open-source threat-modeling tool for drawing data-flow diagrams and recording threats and mitigations.
 - Threat Modeling Manifesto
-- pbom.dev
+- **pbom.dev:** A resource for producing and understanding a process bill of materials (PBOM), which records process and AI/ML lifecycle components and dependencies.
 - PLOT4AI
+- MITRE ATLAS
+- AI Incident Database
+- **AI Harm Taxonomy:** A framework for categorizing harms caused by AI systems, including harms to individuals, groups, society, organizations, and the environment or resources. It helps distinguish when harm is direct or indirect, intentional or incidental, physical or nonphysical, and temporary or long-lasting.
 
-The threat-modeling manifesto and PLOT4AI can help teams structure AI-related threat discovery.
+Machine-learning threats should consider the complete lifecycle:
+
+- Data collection
+- Training
+- Model storage
+- Serving
+- Updating and retraining
+- Monitoring
+- Dependencies and infrastructure
 
 ## 2. PLOT4AI
 
@@ -764,23 +831,33 @@ Use it to examine:
 
 ## 3. OWASP AI/ML/LLM Resources
 
-Review both the OWASP Top Ten for Generative AI/LLMs and the OWASP Machine Learning Security Top Ten.
+Review both the OWASP Top Ten for Generative AI/LLMs and the OWASP Machine Learning Security Top Ten, and study their example scenarios directly.
 
-On the exam, look especially at:
+For the **GenAI/LLM Top Ten**, know the threat categories and how an example maps to assets and controls. Common categories include:
 
-- The specific threat categories
-- Their example scenarios
-- The asset or property that is harmed
-- The relevant mitigation or control
+- Prompt injection
+- Sensitive information disclosure
+- Supply-chain compromise
+- Data and model poisoning
+- Improper output handling
+- Excessive agency
+- System-prompt leakage
+- Vector and embedding weaknesses
+- Misinformation and hallucination
+- Unbounded consumption
 
-Examples of research directions in the lecture include:
+For the **Machine Learning Security Top Ten**, know the categories covering:
 
-- LLM attacks and exploit tools
-- Penetration-testing tools using GPTs
-- Insecure code generated with AI assistants
-- Overconfidence in AI-generated code
-- LLM source-code analysis capabilities
-- Adversarial attacks and defenses
+- Input manipulation and adversarial examples
+- Data poisoning and model poisoning
+- Model inversion and membership inference
+- Model theft and supply-chain attacks
+- Transfer-learning attacks
+- Model skewing
+- Output-integrity failures
+- Neural-network-specific attacks
+
+**Exam study method:** For each category, identify the harmed asset or property, construct a simple threat or misuse scenario, and name at least one mitigation. Do not memorize category numbers as a substitute for understanding the scenario.
 
 ## 4. Threat Modeling for Machine Learning Systems
 
@@ -905,9 +982,9 @@ OSINT sources include:
 
 Important cyber knowledge bases include:
 
-- Lockheed Martin Cyber Kill Chain
-- MITRE ATT&CK
-- MITRE D3FEND
+- **Lockheed Martin Cyber Kill Chain:** A model of phases in a cyber intrusion, commonly used to understand where an attack progresses and where defenders can interrupt it.
+- **MITRE ATT&CK:** A knowledge base of adversary tactics and techniques observed in the real world.
+- **MITRE D3FEND:** A knowledge graph of defensive techniques mapped to ATT&CK behaviors.
 
 ## 13. MITRE ATT&CK
 
